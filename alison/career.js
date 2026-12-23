@@ -25,7 +25,7 @@ role('02/2010 – 06/2018',t('Course Consultant Supervisor & Regional Trainer','
 viz('130–150%',t('of my performance targets achieved','個人績效目標達成率'),'<div class="range"><b><span>'+t('100% target','100% 目標')+'</span></b></div><div class="axis"><span>0%</span><span>130–150%</span></div>',t('Dark blue marks my reported range, equivalent to 30–50% above target.','深藍色表示達成率區間，相當於超出目標 30% 至 50%。'))+
 viz('5',t('consultants on my team','名直屬團隊顧問'),'<div class="team" aria-hidden="true">'+'<svg viewBox="0 0 40 45"><circle cx="20" cy="10" r="9"/><path d="M3 43V36Q3 22 20 22Q37 22 37 36V43Z"/></svg>'.repeat(5)+'</div>',t('The centre grew to around 1,500 students during this period. That figure describes the whole centre.','同期中心的學員總數增至約 1,500 人，此數字為整個中心的規模。'))],
 ['air','2018 – 2020','Alison’s Homestay',t('Entrepreneurship · Independent venture','創業 · 獨立經營'),
-role('2018 – 2020',t('Founder & Host','創辦人及民宿主人'),t('I started my own homestay business and hosted guests through Airbnb. Running the business meant taking responsibility for the whole guest experience, from how I described the stay online to how I welcomed people in person.','我創辦自己的民宿，透過 Airbnb 接待旅客。從如何在網上介紹住處，到如何迎接客人，我都需要親自把關，讓住客的實際體驗符合預期。')),
+role('2018 – 2020',t('Founder & Host','創辦人及民宿主人'),t('I independently ran a homestay business on Airbnb, handling property design, photography, pricing, promotion and daily operations. I welcomed guests from more than 10 countries and regions and earned recognition as an outstanding host.','我獨立經營民宿，從房源設計、攝影、定價、推廣到日常管理，全程由我負責。我透過 Airbnb 接待來自超過 10 個國家或地區的旅客，並獲優秀房東認可。')),
 '<div class="venture"><small>'+t('INDEPENDENT HOST ON','民宿營運平台')+'</small><img src="img/air.png" alt=""><h3>Airbnb</h3><p>'+t('My own venture, from listing to check-in.','從刊登房源到接待入住，親自經營。')+'</p></div>'],
 ['bsg','2019 – 2021','Nord Anglia Education',t('Admissions & marketing','諾德安達教育集團 · 招生及市場推廣'),
 '<p class="school">The British School of Guangzhou (BSG)</p>'+
@@ -54,12 +54,13 @@ const file=id==='bsg'?'nord.png':id==='cu'?'cu.svg':id+'.png';
 const metrics=[
 [['23',t('universities compared','所大學對標')],['5',t('offices consulted','個部門參與諮詢')],[t('Nearly 25','近 25'),t('executive trips in a year','次年度高層出訪')]],
 [['≈2,000',t('research students covered by funding records','名研究生的資助資料')]],
-[['50+',t('countries in the parent community','個國家的家長')]],[],
+[['50+',t('countries in the parent community','個國家的家長')]],
+[['5',t('listings at peak','高峰期房源')],['≈80%',t('average occupancy','平均入住率')],[t('≈ RMB 100K','約 10 萬元'),t('monthly revenue','月營業額（人民幣）')]],
 [['130–150%',t('of target achieved','目標達成率')],['5',t('consultants led','人團隊')]]
 ][n];
 return '<article class="chapter" id="'+id+'"><div class="identity"><div><small>'+date+' &nbsp; / &nbsp; '+label+'</small><h2>'+name+'</h2></div><img class="mark '+id+'" src="img/'+file+'" alt="'+(id==='air'?'Airbnb':name)+'"></div>'+
 (metrics.length?'<div class="measures">'+metrics.map(([x,y])=>'<div><strong>'+x+'</strong><span>'+y+'</span></div>').join('')+'</div>':'')+
-'<div class="story">'+body+'</div>'+(metrics.length?'<details><summary>'+t('See the figures','查看成果圖表')+'</summary><div class="extra">'+charts+'</div></details>':'')+'</article>'
+'<div class="story">'+body+'</div>'+(id==='air'?'<div class="links"><a href="projects.html'+q+'#homestay">'+t('Explore the homestay venture','查看民宿創業案例')+' ↗</a></div>':metrics.length?'<details><summary>'+t('See the figures','查看成果圖表')+'</summary><div class="extra">'+charts+'</div></details>':'')+'</article>'
 }).join('');
 update();
 }

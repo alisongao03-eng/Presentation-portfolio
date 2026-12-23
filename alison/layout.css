@@ -37,6 +37,20 @@ article.chapter{padding:2.7em 0 3.2em;border-bottom:1px solid var(--rule);font-s
 .chapter .school{font-weight:600;margin:0 0 1em}
 .links{flex-wrap:wrap;justify-content:flex-start;margin-top:.9em;gap:.7em 1.6em;font-size:.91em;color:var(--blue)}
 .links a:hover,.jump a:hover{text-decoration:underline}
+#homestay{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin-top:2em}
+#homestay h2{margin:.4em 0;font-size:clamp(2rem,3.5vw,4rem)}
+#homestay p{font-size:1rem;line-height:1.7;font-weight:400}
+.housefig{background:#f9e8e0;padding:2em;display:grid;gap:.5em}
+.houses{display:flex;gap:3%;color:#bf4034}
+.houses svg{width:13%}
+#homestay h3{font:600 1.12rem/1.35 "DM Sans",sans-serif;letter-spacing:0;margin:1.3em 0 .5em}
+.occupancy{display:flex;align-items:center;gap:1em;margin-top:1em;border-top:1px solid #d5b9b2;padding-top:1em}
+.occupancy b{font:400 2rem var(--serif)}
+.meter{height:10px;background:linear-gradient(to right,#bf4034 80%,#dfc7bd 80%)}
+@media(max-width:560px){#air .measures div:last-child{flex:1.6}}
+.housefig strong{font:400 clamp(1.65rem,3vw,3.6rem) var(--serif);border-top:1px solid #d5b9b2;margin-top:.35em;padding-top:.35em}
+@media(max-width:800px){#homestay{grid-template-columns:1fr;gap:2em}.propage .jump{display:grid;grid-template-columns:1fr 1fr;gap:.5em}.propage section{scroll-margin-top:88px}}
+@media(max-width:480px){#air .measures strong{font-size:1.13rem}}
 .chapter details{border:0;padding:0;margin-top:1.4em}
 .chapter summary{font-size:.92em;color:#424959;border-top:1px dashed var(--rule);padding-top:1em}
 .chapter .extra{margin-top:1.3em;max-width:36em}
