@@ -8,8 +8,13 @@ header{position:relative;z-index:6}
 #menu,.jump select{display:none}
 #lang{white-space:nowrap}
 .hero{padding-block:clamp(3rem,5vw,5rem)}
-.intro p{font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.4}
+.intro p{font-size:clamp(1.08rem,1.4vw,1.3rem);line-height:1.5}
+.intro p.motto{color:var(--blue);font:400 clamp(1.65rem,2.95vw,3rem)/1.13 var(--serif);letter-spacing:-.025em;text-wrap:balance;max-width:16em;margin:0 0 .52em}
 .intro .report{max-width:31em}
+@media(min-width:761px){
+ .intro h1{font-size:min(8.45vw,8rem)}
+ .intro p.motto{font-size:min(2.68vw,2.52rem)}
+}
 #policyLink{padding:clamp(1.3rem,3.6vw,3.25rem);background:#172859;color:white}
 #policyLink small,#policyLink span{color:#bcd0ff}
 #policyLink h3{max-width:26em;font-size:clamp(1.55rem,3vw,3rem);margin:.3em 0 0}
