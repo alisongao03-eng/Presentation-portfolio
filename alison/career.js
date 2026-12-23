@@ -1,18 +1,24 @@
 const $=id=>document.getElementById(id);
-let zh=new URLSearchParams(location.search).get('lang')==='zh',old=false;
+let zh=new URLSearchParams(location.search).get('lang')==='zh';
 const t=(a,b)=>zh?b:a;
 const dots=(n,c='')=>'<div aria-hidden="true" class="dots '+c+'">'+'<span></span>'.repeat(n)+'</div>';
 const viz=(n,title,graph='',note='')=>'<div class="viz"><strong>'+n+'</strong><p>'+title+'</p>'+graph+(note?'<small>'+note+'</small>':'')+'</div>';
 const role=(date,title,body)=>'<div class="role"><b>'+date+'</b><h4>'+title+'</h4><p>'+body+'</p></div>';
 const pair=(...items)=>'<div class="pair">'+items.join('')+'</div>';
+const project=!!$('untob'), aliases=['untob','languages','strategy'];
+function redirect(){if(!project&&aliases.includes(location.hash.slice(1)))location.replace('projects.html'+location.search+location.hash)}
+redirect();
 function render(){
-brief(zh?0:2);
 document.documentElement.lang=zh?'zh-Hant':'en';
 document.querySelectorAll('[data-zh]').forEach(e=>{e.dataset.original??=e.innerHTML;e.innerHTML=t(e.dataset.original,e.dataset.zh)});
 $('lang').textContent=t('中文','EN');
 document.querySelectorAll('.home').forEach(a=>a.href=zh?'./#zh':'./');
 $('portfolio').href=zh?'./?lang=zh#work':'./#work';
-$('order').textContent=old?t('Newest first ↓','由近至遠 ↓'):t('Oldest first ↑','由遠至近 ↑');
+const q=zh?'?lang=zh':'';
+document.querySelector('.cv').href='career.html'+q;
+document.querySelector('.pro').href='projects.html'+q;
+document.querySelector('.work').href=$('portfolio').href='./'+q+'#work';
+if(project){brief(zh?0:2);$('deck').href='https://alisongao03-eng.github.io/Presentation-portfolio/aideck'+(zh?'-zh':'')+'.html';return}
 const orgs=[
 ['ef','2010 – 2018','EF Education First',t('China · Commercial leadership','中國 · 團隊管理'),
 role('02/2010 – 06/2018',t('Course Consultant Supervisor & Regional Trainer','課程顧問主管及區域培訓師'),t('I led a team of five consultants and trained new hires across the region. My work combined direct consultation with coaching colleagues on how to understand a learner’s goals and recommend a course.','我帶領五人顧問團隊，並負責區內新入職顧問的培訓。除了親自接待學員，我也指導同事了解學習目標，提出合適的課程建議。')),
@@ -33,15 +39,41 @@ viz('≈2,000',t('research postgraduate students covered by the funding records 
 role('07/2025 – '+t('Present','至今'),t('Office of the Pro-Vice-Chancellor (Education)','副校長（教育）辦公室'),t('As the sole administrative officer, I manage the Vice-President’s priorities, briefing materials and external engagements. I was the principal drafter of the university’s AI strategic plan, bringing peer research and faculty consultation into a briefing for the Vice-Chancellor and Provost.','作為辦公室唯一的行政人員，我統籌副校長的日程、簡報及對外交流。我是大學 AI 策略計劃的主要起草人，將院校對標研究與學院諮詢意見整理成供校長與常務副校長決策的簡報。'))+
 role('07/2024 – 07/2025',t('Provost’s Office','常務副校長辦公室'),t('I checked faculty proposals against university policy, coordinated senior management meetings and followed up on decisions with the offices responsible.','我按大學政策審閱學院建議，協調高層管理會議，並與負責部門跟進決定。'))+
 role('11/2023 – 07/2024',t('MBA Programmes Office, CUHK Business School','中大商學院工商管理碩士課程辦公室'),t('I coordinated student exchange, registration and alumni events, later adding mainland China recruitment and admissions.','我統籌學生交流、註冊及校友活動，其後兼負內地招生及錄取工作。'))+
-'<a class="line" style="display:inline-block;margin-top:1.5em" href="https://alisongao03-eng.github.io/Presentation-portfolio/aideck'+(zh?'-zh':'')+'.html">'+t('Related work: AI education slides ↗','相關作品：AI 教育簡報 ↗')+'</a>',
+'<div class="links"><a href="projects.html'+q+'#untob">'+t('UNTOB policy case study','UNTOB 政策案例')+' ↗</a><a href="projects.html'+q+'#strategy">'+t('AI strategy','AI 策略')+' ↗</a><a href="projects.html'+q+'#languages">'+t('Trilingual briefing','三語簡報')+' ↗</a></div>',
 viz('23',t('universities benchmarked for the AI strategy','所大學納入 AI 策略對標研究'),dots(23,'schools')+'<div class="flow">'+t('Research → Faculty input → Decision brief','對標研究 → 學院諮詢 → 決策簡報')+'</div>',t('Each square represents one university. I compared approaches, then integrated faculty feedback into the draft.','每格代表一所大學。我比較不同做法，再將學院意見整合至草稿。'))+
 pair(viz('5',t('offices consulted','個行政部門'),'',t('I reconciled their comments in one policy rewrite.','整合各部門意見，重寫同一份政策。')),viz(t('Nearly 25','近 25 次'),t('executive trips in one year','一年內支援的高層出訪'),'',t('I coordinated logistics, briefing packs and speaking materials.','我統籌行程、背景簡報及演講材料。')))]
 ];
-$('strip').innerHTML=orgs.map(([id,date,name])=>'<a class="'+id+'" href="#'+id+'"><img src="img/'+(id==='bsg'?'nord':id)+(id==='cu'?'.svg':'.png')+'" alt="'+name+'"><span>'+(id==='air'?t('Airbnb host','Airbnb 房東')+'<br>':'')+date+' ↘</span></a>').join('');
-$('journey').innerHTML=(old?orgs:orgs.reverse()).map(([id,date,name,label,body,charts])=>'<article class="entry" id="'+id+'"><div class="bio"><small>'+label.toUpperCase()+'</small><h3>'+name+'</h3>'+body+'</div><div class="charts">'+charts+'</div></article>').join('');
+orgs.reverse();
+const labels=['CUHK','HKUST (GZ)','Nord Anglia','Alison’s Homestay','EF Education First'];
+const entries=orgs.map(([id,date],n)=>[id,date,labels[n]]).concat([['education','2010 / 2024',t('Education','學歷')]]);
+$('strip').innerHTML=entries.map(([id,date,name])=>'<a href="#'+id+'"><b>'+name+'</b><span>'+date+'</span></a>').join('');
+$('picker').innerHTML=entries.map(([id,date,name])=>'<option value="'+id+'">'+name+' · '+date+'</option>').join('');
+$('picker').onchange=()=>location.hash=$('picker').value;
+$('journey').innerHTML=orgs.map(([id,date,name,label,body,charts],n)=>{
+const file=id==='bsg'?'nord.png':id==='cu'?'cu.svg':id+'.png';
+const metrics=[
+[['23',t('universities compared','所大學對標')],['5',t('offices consulted','個部門參與諮詢')],[t('Nearly 25','近 25'),t('executive trips in a year','次年度高層出訪')]],
+[['≈2,000',t('research students covered by funding records','名研究生的資助資料')]],
+[['50+',t('countries in the parent community','個國家的家長')]],[],
+[['130–150%',t('of target achieved','目標達成率')],['5',t('consultants led','人團隊')]]
+][n];
+return '<article class="chapter" id="'+id+'"><div class="identity"><div><small>'+date+' &nbsp; / &nbsp; '+label+'</small><h2>'+name+'</h2></div><img class="mark '+id+'" src="img/'+file+'" alt="'+(id==='air'?'Airbnb':name)+'"></div>'+
+(metrics.length?'<div class="measures">'+metrics.map(([x,y])=>'<div><strong>'+x+'</strong><span>'+y+'</span></div>').join('')+'</div>':'')+
+'<div class="story">'+body+'</div>'+(metrics.length?'<details><summary>'+t('See the figures','查看成果圖表')+'</summary><div class="extra">'+charts+'</div></details>':'')+'</article>'
+}).join('');
+update();
 }
+function update(){
+if(project)return;
+const list=[...document.querySelectorAll('#strip a')];
+let active=list.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<Math.max(130,innerHeight*.26)).pop()||list[0];
+if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)active=list.at(-1);
+list.forEach(a=>a.setAttribute('aria-current',a===active?'location':'false'));
+$('picker').value=active.hash.slice(1);
+}
+window.addEventListener('scroll',update,{passive:true});
+window.addEventListener('hashchange',redirect);
 $('lang').onclick=()=>{zh=!zh;history.replaceState(null,'',location.pathname+(zh?'?lang=zh':'')+location.hash);render()};
-$('order').onclick=()=>{old=!old;render()};
 function brief(index){
 const [lang,title,copy]=[
 ['yue-Hant','香港團隊早會','我哋先用公開資料試兩個星期，唔好放客戶資料入去。每份 AI 寫嘅摘要都要搵同事核對。兩星期後，大家一齊睇吓慳咗幾多時間、改咗幾多處，再決定擴唔擴大試用。'],
@@ -52,3 +84,4 @@ document.querySelectorAll('.switch button').forEach((b,i)=>{b.setAttribute('aria
 $('sample').lang=lang;$('sample').innerHTML='<h3>'+title+'</h3><p>'+copy+'</p>';
 }
 render();
+if(location.hash&&$(location.hash.slice(1)))requestAnimationFrame(()=>$(location.hash.slice(1)).scrollIntoView({behavior:'instant'}));
