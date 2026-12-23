@@ -13,6 +13,9 @@
 .bio{width:52%}.charts{width:43%}
 .mentor{margin-bottom:1.6em;line-height:1.65;font-weight:400}
 .entry p{margin-top:.35em}
+#bsg h3{margin-bottom:.2em}
+.entry .school{font-size:1.15em;font-weight:600;color:var(--ink);margin:0 0 1.35em}
+#strip .bsg img{transform:scale(1.22)}
 #strip a{min-width:0}
 #strip img{width:100%}
 .bio h3{font-size:clamp(1.8rem,2.7vw,3rem);margin:.4em 0 .8em}

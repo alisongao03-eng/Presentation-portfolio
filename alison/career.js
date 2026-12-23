@@ -17,7 +17,8 @@ const orgs=[
 role('02/2010 – 06/2018',t('Course Consultant Supervisor & Regional Trainer','課程顧問主管及區域培訓師'),t('I led a team of five consultants and trained new hires across the region. My work combined direct consultation with coaching colleagues on how to understand a learner’s goals and recommend a course.','我帶領五人顧問團隊，並負責區內新入職顧問的培訓。除了親自接待學員，我也指導同事了解學習目標，提出合適的課程建議。')),
 viz('130–150%',t('of my performance targets achieved','個人績效目標達成率'),'<div class="range"><b><span>'+t('100% target','100% 目標')+'</span></b></div><div class="axis"><span>0%</span><span>130–150%</span></div>',t('Dark blue marks my reported range, equivalent to 30–50% above target.','深藍色表示達成率區間，相當於超出目標 30% 至 50%。'))+
 viz('5',t('consultants on my team','名直屬團隊顧問'),'<div class="team" aria-hidden="true">'+'<svg viewBox="0 0 40 45"><circle cx="20" cy="10" r="9"/><path d="M3 43V36Q3 22 20 22Q37 22 37 36V43Z"/></svg>'.repeat(5)+'</div>',t('The centre grew to around 1,500 students during this period. That figure describes the whole centre.','同期中心的學員總數增至約 1,500 人，此數字為整個中心的規模。'))],
-['bsg','2019 – 2021',t('The British School of Guangzhou','廣州英國人外籍人員子女學校'),t('Nord Anglia Education · Admissions','諾德安達教育集團 · 招生'),
+['bsg','2019 – 2021','Nord Anglia Education',t('Admissions & marketing','諾德安達教育集團 · 招生及市場推廣'),
+'<p class="school">The British School of Guangzhou (BSG)</p>'+
 role('09/2019 – 01/2021',t('Admissions and Marketing Event Manager','招生及市場活動經理'),t('I guided families from their first enquiry through enrolment and onboarding. I wrote admissions materials and coordinated events across teams so parents could understand the school and the next steps.','我負責從初次查詢到入學的家長溝通，撰寫招生資料，協調各部門舉辦招生活動，讓來自不同文化背景的家庭了解學校及入學流程。')),
 viz('50+',t('countries represented in the parent community I served','個國家，構成我服務的家長社群'),dots(50,'countries'),t('Each dot represents one of the first 50 countries. This is the reach of the school community, not an enrolment count.','每點代表一個國家，圖示首 50 個。此數字表示家庭背景的多元程度，並非招生人數。'))],
 ['gz','2021 – 2023',t('The Hong Kong University of Science and Technology (Guangzhou)','香港科技大學（廣州）'),t('Founding team · Graduate education','創校團隊 · 研究生教育'),
@@ -32,7 +33,7 @@ role('11/2023 – 07/2024',t('MBA Programmes Office, CUHK Business School','中�
 viz('23',t('universities benchmarked for the AI strategy','所大學納入 AI 策略對標研究'),dots(23,'schools')+'<div class="flow">'+t('Research → Faculty input → Decision brief','對標研究 → 學院諮詢 → 決策簡報')+'</div>',t('Each square represents one university. I compared approaches, then integrated faculty feedback into the draft.','每格代表一所大學。我比較不同做法，再將學院意見整合至草稿。'))+
 pair(viz('5',t('offices consulted','個行政部門'),'',t('I reconciled their comments in one policy rewrite.','整合各部門意見，重寫同一份政策。')),viz(t('Nearly 25','近 25 次'),t('executive trips in one year','一年內支援的高層出訪'),'',t('I coordinated logistics, briefing packs and speaking materials.','我統籌行程、背景簡報及演講材料。')))]
 ];
-$('strip').innerHTML=orgs.map(([id,date,name])=>'<a class="'+id+'" href="#'+id+'"><img src="img/'+id+(id==='cu'?'.svg':'.png')+'" alt="'+name+'"><span>'+date+' ↘</span></a>').join('');
+$('strip').innerHTML=orgs.map(([id,date,name])=>'<a class="'+id+'" href="#'+id+'"><img src="img/'+(id==='bsg'?'nord':id)+(id==='cu'?'.svg':'.png')+'" alt="'+name+'"><span>'+date+' ↘</span></a>').join('');
 $('journey').innerHTML=(old?orgs:orgs.reverse()).map(([id,date,name,label,body,charts])=>'<article class="entry" id="'+id+'"><div class="bio"><small>'+label.toUpperCase()+'</small><h3>'+name+'</h3>'+body+'</div><div class="charts">'+charts+'</div></article>').join('');
 }
 $('lang').onclick=()=>{zh=!zh;history.replaceState(null,'',location.pathname+(zh?'?lang=zh':'')+location.hash);render()};
