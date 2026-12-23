@@ -43,6 +43,10 @@ article.chapter{padding:2.7em 0 3.2em;border-bottom:1px solid var(--rule);font-s
 .housefig{background:#f9e8e0;padding:2em;display:grid;gap:.5em}
 .houses{display:flex;gap:3%;color:#bf4034}
 .houses svg{width:13%}
+#research{scroll-margin-top:110px;border-left:3px solid var(--blue);padding:.4em 0 .4em 1.5em;margin:0 0 3em;max-width:52em}
+#research small{color:var(--blue)}
+#research h3{margin:.35em 0}
+#research p{font-size:1rem;line-height:1.6;font-weight:400}
 #homestay h3{font:600 1.12rem/1.35 "DM Sans",sans-serif;letter-spacing:0;margin:1.3em 0 .5em}
 .occupancy{display:flex;align-items:center;gap:1em;margin-top:1em;border-top:1px solid #d5b9b2;padding-top:1em}
 .occupancy b{font:400 2rem var(--serif)}
