@@ -6,6 +6,7 @@ const viz=(n,title,graph='',note='')=>'<div class="viz"><strong>'+n+'</strong><p
 const role=(date,title,body)=>'<div class="role"><b>'+date+'</b><h4>'+title+'</h4><p>'+body+'</p></div>';
 const pair=(...items)=>'<div class="pair">'+items.join('')+'</div>';
 function render(){
+brief(zh?0:2);
 document.documentElement.lang=zh?'zh-Hant':'en';
 document.querySelectorAll('[data-zh]').forEach(e=>{e.dataset.original??=e.innerHTML;e.innerHTML=t(e.dataset.original,e.dataset.zh)});
 $('lang').textContent=t('中文','EN');
@@ -41,4 +42,13 @@ $('journey').innerHTML=(old?orgs:orgs.reverse()).map(([id,date,name,label,body,c
 }
 $('lang').onclick=()=>{zh=!zh;history.replaceState(null,'',location.pathname+(zh?'?lang=zh':'')+location.hash);render()};
 $('order').onclick=()=>{old=!old;render()};
+function brief(index){
+const [lang,title,copy]=[
+['yue-Hant','香港團隊早會','我哋先用公開資料試兩個星期，唔好放客戶資料入去。每份 AI 寫嘅摘要都要搵同事核對。兩星期後，大家一齊睇吓慳咗幾多時間、改咗幾多處，再決定擴唔擴大試用。'],
+['zh-Hans','给 CEO 的决策建议','建议先批准两周试点，只用公开资料，不接入客户数据。团队会逐份核对 AI 生成的摘要。两周后，我会汇报节省的时间和需要更正的次数，供您决定是否扩大试点。'],
+['en','Brief for the global team','For the next two weeks, test the AI assistant on public documents only. Keep client data out of the pilot. Have a colleague check every summary and log time saved and corrections made. We’ll review both measures before deciding whether to expand.']
+][index];
+document.querySelectorAll('.switch button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===index);b.onclick=()=>brief(i)});
+$('sample').lang=lang;$('sample').innerHTML='<h3>'+title+'</h3><p>'+copy+'</p>';
+}
 render();

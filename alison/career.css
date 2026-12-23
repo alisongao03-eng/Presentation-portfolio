@@ -1,4 +1,17 @@
 .lead{padding:4.2em 0 3em}
+.lead{padding-bottom:.4em}
+main>.languages{margin-bottom:2.4em}
+section#languages{display:grid;grid-template-columns:1fr 1.15fr;gap:5%;margin-top:3em;padding-bottom:3em;border-bottom:1px solid var(--rule)}
+#languages h2{font-size:clamp(2rem,3.4vw,3.6rem);margin:.35em 0}
+#languages p{line-height:1.65;font-weight:400;font-size:clamp(1rem,1.2vw,1.15rem)}
+.demo{background:#e8edff;padding:clamp(1.2rem,2.3vw,2.5rem)}
+#languages small{color:var(--blue)}
+.switch{display:flex;gap:.45em;margin:1.3em 0}
+.switch button{border:1px solid #91a7dd;padding:.55em 1.05em;border-radius:2em;min-height:42px}
+.switch button[aria-pressed=true]{background:var(--blue);color:white;border-color:transparent}
+#sample h3{font-family:inherit;letter-spacing:0;font-size:1.05rem;line-height:1.5;font-weight:700}
+#sample p{margin-top:.4em}
+@media(max-width:800px){section#languages{grid-template-columns:1fr;gap:1.5em}}
 .lead h1{font-size:clamp(2.8rem,8.4vw,9rem)}
 .lead p{max-width:38em;font-size:var(--m);font-weight:400}
 #strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:white;border:1px solid var(--rule)}

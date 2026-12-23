@@ -31,6 +31,7 @@ const files=id=>id==='pages'?[1,2,3,4,5].map(n=>'img/page-'+n+'.jpg'):['img/deck
 function render(){
 document.documentElement.lang=zh?'zh-Hant':'en';
 document.querySelectorAll('.career').forEach(a=>a.href='career.html'+(zh?'?lang=zh':''));
+el('trilingual').href='career.html'+(zh?'?lang=zh':'')+'#languages';
 document.querySelectorAll('[data-zh]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=t(e.dataset.en,e.dataset.zh)});
 el('lang').textContent=t('中文','EN');el('archive').href=link('');
 el('grid').innerHTML=works.map(([id,en,cn,k,l],i)=>'<button class="card"><div><img loading="lazy" alt="" src="'+files(id)[0]+'"></div><small>0'+(i+1)+' / '+t(k,l).toUpperCase()+'</small><h3>'+t(en,cn)+'</h3></button>').join('');
