@@ -1,5 +1,5 @@
 const el=id=>document.getElementById(id),base='https://alisongao03-eng.github.io/Presentation-portfolio/';
-let zh=location.hash==='#zh',page=0,images=[];
+let zh=location.hash==='#zh'||new URLSearchParams(location.search).get('lang')==='zh',page=0,images=[];
 const t=(en,cn)=>zh?cn:en;
 const works=[
 ['07','The New Scientific Revolution','科學新革命','Keynote design','主題演講設計','science',
@@ -30,6 +30,7 @@ const link=p=>base+(p==='education'?'aideck':p?'talks':'index')+(zh?'-zh':'')+'.
 const files=id=>id==='pages'?[1,2,3,4,5].map(n=>'img/page-'+n+'.jpg'):['img/deck-'+id+'.jpg'];
 function render(){
 document.documentElement.lang=zh?'zh-Hant':'en';
+document.querySelectorAll('.career').forEach(a=>a.href='career.html'+(zh?'?lang=zh':''));
 document.querySelectorAll('[data-zh]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=t(e.dataset.en,e.dataset.zh)});
 el('lang').textContent=t('中文','EN');el('archive').href=link('');
 el('grid').innerHTML=works.map(([id,en,cn,k,l],i)=>'<button class="card"><div><img loading="lazy" alt="" src="'+files(id)[0]+'"></div><small>0'+(i+1)+' / '+t(k,l).toUpperCase()+'</small><h3>'+t(en,cn)+'</h3></button>').join('');

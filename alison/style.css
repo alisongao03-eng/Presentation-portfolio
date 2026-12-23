@@ -20,6 +20,8 @@ h1,h2,h3{font:400 var(--l)/1.06 var(--serif);letter-spacing:-.042em}
 h1{font-size:var(--xl);margin:.12em 0 .18em;letter-spacing:-.055em}
 .intro p,#about p{font-size:var(--m);line-height:1.52;max-width:23em;font-weight:400}
 .actions{margin-top:2.2em}
+.report{font-weight:400;max-width:32em;margin-top:1.2em;color:#474852;line-height:1.65}
+.report a,.mentor a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .line{border-bottom:1px solid;padding:.22em 0}
 .photo{position:relative;display:grid;place-items:center}
 figure{width:68%;padding:3% 3% 0;background:white;box-shadow:0 14px 32px #24232c1c,0 1px 4px #23212218;transform:rotate(6deg);position:relative;transition:.5s}
@@ -67,4 +69,5 @@ body{width:90%}header{height:70px;gap:1em}nav{gap:1.1em}#lang{padding-left:1em}.
 #grid,#process,#about{grid-template-columns:1fr;gap:2.3em}.title{gap:8px}.title h2{font-size:8vw}
 footer{flex-wrap:wrap;gap:1.5em}footer h2{width:100%}.up{margin-left:auto}
 }
+@media(max-width:480px){header{gap:.7em}nav{gap:.8em}#lang{padding-left:.65em}.logo{font-size:1.8rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
