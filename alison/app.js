@@ -12,19 +12,19 @@ const works=[
 'A career in algorithms could easily become a list of dates. I chose a single flowing illustration for the cover, giving a personal reflection on AI a warmer opening than a technical diagram would.',
 '演算法研究生涯很容易寫成一串年份。我選用流動的彩色插畫作為封面，讓這份個人回顧比技術圖表多一點溫度。'],
 ['pages','The Education Promise','教育的承諾','AI strategy · 5 slides','AI 策略 · 五頁選讀','education',
-'I organised this excerpt around the student journey. It moves from what graduates should be able to do to the programmes and support they need at different stages. Use the arrows to explore all five slides.',
+'These five slides follow the student journey, starting with what graduates should be able to do and working back to the teaching and support they need. Use the arrows to explore the slides.',
 '我以學生的成長歷程整理這五頁簡報，先說明畢業生應具備的能力，再展示不同階段需要的課程與支援。按箭嘴逐頁閱讀。'],
 ['08','Dare to Fail, Dare to Dream','敢於失敗，敢於追夢','Student engagement','學生交流','students',
 'For a student audience, I wanted the first image to leave room for uncertainty. A small figure facing a mountain lets the audience enter the story before the speaker introduces success and failure.',
 '為學生設計演講時，我希望第一幅畫面能容納未知。小小的人影站在山前，讓聽眾先走進故事，再思考成功與失敗。'],
 ['03','Data-Rich, Insight Poor?','數據豐富，洞見不足？','Assessment in education','教育評核','assessment',
-'I opened an assessment discussion with a contradiction. If we can collect more evidence than ever, why is it still difficult to tell what a student has learned? That question gives the audience a reason to examine the evidence.',
+'We can collect more evidence of learning than ever before. So why is it still so hard to tell what a student has learned? That question opened a discussion about assessment.',
 '我用一個矛盾開展評核討論：資料比以往更豐富，為甚麼我們仍然難以判斷學生真正學到了甚麼？']
 ];
 const steps=[
-['From research to a decision brief','從研究到決策簡報','I start with the decision a leader needs to make. I separate evidence from recommendations, surface disagreements and put the unresolved question on the first page.','我先釐清管理層要做的決定，再分開證據與建議，找出分歧，把未決的問題寫在第一頁。'],
-['Working with AI, checking the evidence','運用 AI，核實證據','I use Claude and Perplexity to organise public research and compare explanations. I trace important claims to original sources, check dates and keep a record of what still needs verification.','我用 Claude 和 Perplexity 整理公開研究、比較不同說法，再回到原始資料核對重要論點及日期，記錄仍需查證的部分。'],
-['One idea, three audiences','一個主題，三種受眾','A decision meeting needs options. A keynote needs a question worth following. An interview needs an answer that can stand on its own. I rewrite the opening for each audience before choosing the visuals.','決策會議需要選項，主題演講需要引人追問的問題，訪談則需要一句可獨立理解的回答。我會為不同受眾重寫開場，才挑選視覺素材。']
+['From research to a decision brief','從研究到決策簡報','What decision needs to be made? That question goes on the first page, alongside the points people still disagree on. The brief makes clear where the evidence ends and my recommendation begins.','我先釐清管理層要做的決定，再分開證據與建議，找出分歧，把未決的問題寫在第一頁。'],
+['Working with AI, checking the evidence','運用 AI，核實證據','Claude and Perplexity help me organise research and compare accounts. Before a claim goes into a brief, I check the original source and its date, then flag anything I can’t verify.','我用 Claude 和 Perplexity 整理公開研究、比較不同說法，再回到原始資料核對重要論點及日期，記錄仍需查證的部分。'],
+['One idea, three audiences','一個主題，三種受眾','For a leadership meeting, the opening sets out the options. For a keynote, it poses a question the audience cares about. An interview calls for an answer that still makes sense when quoted on its own.','決策會議需要選項，主題演講需要引人追問的問題，訪談則需要一句可獨立理解的回答。我會為不同受眾重寫開場，才挑選視覺素材。']
 ];
 const link=p=>base+(p==='education'?'aideck':p?'talks':'index')+(zh?'-zh':'')+'.html'+(p&&p!=='education'?'#'+p:'');
 const files=id=>id==='pages'?[1,2,3,4,5].map(n=>'img/page-'+n+'.jpg'):['img/deck-'+id+'.jpg'];
