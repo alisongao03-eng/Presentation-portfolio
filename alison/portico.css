@@ -1,0 +1,30 @@
+@font-face{font-family:Portico;src:url(fonts/bodoni-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Portico;src:url(fonts/bodoni-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+:root{--paper:#faf6ed;--ink:#30231e;--blue:#98422d;--rule:#d5c9b8;--serif:Portico,Georgia,serif}
+::selection{background:#ecd1ba;color:#341d16}
+:focus-visible{outline-color:var(--blue)}
+.contact,.primary{border-radius:3px}
+.logo,h1,h2,h3{font-weight:500}
+.hero{grid-template-columns:52% 43%;justify-content:space-between;padding-block:clamp(2.3rem,4vw,4rem)}
+.intro small{color:var(--blue);letter-spacing:.14em;font-size:.73rem}
+.intro small i{border-radius:0;width:2.2rem;height:1px}
+.intro h1{font:500 min(8vw,7.5rem)/1.13 var(--serif);letter-spacing:-.06em;margin:.17em 0 .14em}
+.intro h1 em{font-style:italic}
+.intro p.motto{font:italic 500 clamp(1.45rem,2.2vw,2.1rem)/1.32 var(--serif);letter-spacing:-.034em;max-width:none;margin-bottom:1em}
+.intro p:not(.motto),.intro .report{font:400 clamp(1rem,1.2vw,1.14rem)/1.56 "DM Sans",Arial,sans-serif;max-width:49ch;color:#473a32}
+.intro .report{margin-top:.75em}
+.intro .actions{margin-top:1.65em}
+.photo{width:100%;justify-self:end;align-self:center}
+.photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 5%;outline:1px solid #c5ad91;outline-offset:6px}
+#policyLink{background:#392b22}
+#policyLink small,#policyLink span{color:#edc29c}
+@media(max-width:760px){
+ .hero{display:flex;gap:0;align-items:stretch;padding-block:2rem}
+ .intro{display:contents}
+ .intro small{order:-4}
+ .intro h1{order:-3;font-size:15.2vw;margin:.22em 0 .12em}
+ .intro p.motto{order:-2;font-size:clamp(1.2rem,4.95vw,1.75rem);margin-bottom:1.15em}
+ .hero .photo{order:-1;width:calc(100% - 12px);max-width:425px;margin:5px auto 1.8rem}
+ .photo img{aspect-ratio:5/6}
+ .intro p:not(.motto),.intro .report{max-width:none}
+}
