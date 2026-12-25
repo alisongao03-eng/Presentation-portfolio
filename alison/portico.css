@@ -58,3 +58,15 @@ section#untob{background:#392b22;color:#fff9ed}
  .photo img{aspect-ratio:5/6}
  .intro p:not(.motto),.intro .report{max-width:none}
 }
+
+#untob .kicker{display:flex;flex-wrap:wrap;gap:.4em 0;margin:0 0 1.6rem;font:600 .78rem/1.5 "DM Sans",sans-serif;letter-spacing:.16em;color:#f0be95}
+#untob .kicker span+span:before{content:"/";margin:0 1em;opacity:.55}
+#untob h2{max-width:none;margin:0;font-size:clamp(2.6rem,7.2vw,7.4rem);line-height:.98;letter-spacing:-.035em}
+#untob h2 em{display:block;font-style:italic;color:#f0be95}
+#untob .formal{display:flex;align-items:center;gap:1.2em;margin:1.6rem 0 1.4rem;font:600 .82rem/1.5 "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f6e9d7}
+#untob .formal:before{content:"";flex:0 0 clamp(2rem,6vw,5rem);height:1px;background:#f0be95}
+#untob .summary{max-width:58ch;font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.6}
+:lang(zh-Hant) #untob h2{line-height:1.15;letter-spacing:0;font-size:clamp(2.2rem,6vw,6rem)}
+:lang(zh-Hant) #untob h2 em{font-style:normal}
+:lang(zh-Hant) #untob .formal{letter-spacing:.2em}
+@media(max-width:800px){#untob .kicker{margin-bottom:1.1rem;font-size:.72rem}#untob .formal{margin:1.1rem 0 1rem;font-size:.74rem;letter-spacing:.09em}}
