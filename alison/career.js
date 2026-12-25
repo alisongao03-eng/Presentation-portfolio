@@ -26,7 +26,7 @@ const orgs=[
 role('02/2010 – 06/2018',t('Course Consultant Supervisor & Regional Trainer','課程顧問主管及區域培訓師'),[
   t('Led five consultants and trained new hires across the region. Consistently achieved 130–150% of performance targets.','帶領五名課程顧問，為區內新入職同事提供培訓，持續達到績效目標的 130–150%。')
 ]),
-viz('130–150%',t('of my performance targets achieved','個人績效目標達成率'),'<div class="range"><b><span>'+t('100% target','100% 目標')+'</span></b></div><div class="axis"><span>0%</span><span>130–150%</span></div>',t('Dark blue marks my reported range, equivalent to 30–50% above target.','深藍色表示達成率區間，相當於超出目標 30% 至 50%。'))+
+viz('130–150%',t('of my performance targets achieved','個人績效目標達成率'),'<div class="range"><b><span>'+t('100% target','100% 目標')+'</span></b></div><div class="axis"><span>0%</span><span>130–150%</span></div>',t('Terracotta marks my reported range, equivalent to 30–50% above target.','陶土紅色表示達成率區間，相當於超出目標 30% 至 50%。'))+
 viz('5',t('consultants on my team','名直屬團隊顧問'),'<div class="team" aria-hidden="true">'+'<svg viewBox="0 0 40 45"><circle cx="20" cy="10" r="9"/><path d="M3 43V36Q3 22 20 22Q37 22 37 36V43Z"/></svg>'.repeat(5)+'</div>',t('The centre grew to around 1,500 students during this period. That figure describes the whole centre.','同期中心的學員總數增至約 1,500 人，此數字為整個中心的規模。'))],
 ['air','2018 – 2020','Alison’s Homestay',t('Entrepreneurship · Independent venture','創業 · 獨立經營'),
 role('2018 – 2020',t('Founder & Host','創辦人及民宿主人'),[

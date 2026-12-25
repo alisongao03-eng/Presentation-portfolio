@@ -18,6 +18,36 @@
 .photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 5%;outline:1px solid #c5ad91;outline-offset:6px}
 #policyLink{background:#392b22}
 #policyLink small,#policyLink span{color:#edc29c}
+.mast small,aside label,.identity small,.propage section small{
+ font:600 .73rem/1.55 "DM Sans",Arial,sans-serif;letter-spacing:.13em;color:var(--blue)
+}
+.mast small{display:flex;align-items:baseline;gap:.28em}
+.mast small:before{content:"";align-self:center;width:2.2rem;height:1px;background:currentColor;margin-right:.65rem}
+.mast h1{font-style:italic;font-weight:500;letter-spacing:-.05em;line-height:1.16}
+.mast p,.story .cv-points,.mentor,.note,.measures span,.chapter summary,.propage .jump{color:#514138}
+.mast h1:lang(zh-Hant){font-style:normal;letter-spacing:.02em;margin-top:.2em}
+.chapter .links a,.role,#strip a{border-color:var(--rule)}
+#strip a:not([aria-current=location]){color:#57473e}
+#strip a:before{background:#c8b6a0}
+#strip a[aria-current=location]{border-color:var(--blue)}
+#strip a[aria-current=location]:before{box-shadow:0 0 0 4px #efdfd2}
+.jump select,#picker,.viz,.demo{background:#f1e7d8;color:var(--ink)}
+.jump select,#picker{border-radius:1px;color:#75301e}
+.chapter h2,.propage section h2{letter-spacing:-.035em}
+.measures strong,.path strong,.viz strong{font-weight:500;letter-spacing:-.025em}
+.flow{color:#733620}
+.range{background:#daccb9}
+.range:before{background:#c99478}
+.pair .viz{background:#eee5d6}
+section#untob{background:#392b22;color:#fff9ed}
+#untob small,#untob .path strong{color:#f0be95}
+#untob .summary,#untob .scope p,#untob .path p,#untob .status{color:#f6e9d7}
+#untob .scope,#untob .path>div,#untob .status{border-color:#927967}
+.switch button{border-radius:3px;border-color:#ba987c}
+.housefig{background:#f1e7d8}
+.houses{color:var(--blue)}
+.meter{background:linear-gradient(to right,var(--blue) 80%,#d7c3b1 80%)}
+.occupancy,.housefig strong{border-color:#cbb69e}
 @media(max-width:760px){
  .hero{display:flex;gap:0;align-items:stretch;padding-block:2rem}
  .intro{display:contents}
