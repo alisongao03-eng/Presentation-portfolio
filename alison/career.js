@@ -3,7 +3,9 @@ let zh=new URLSearchParams(location.search).get('lang')==='zh';
 const t=(a,b)=>zh?b:a;
 const dots=(n,c='')=>'<div aria-hidden="true" class="dots '+c+'">'+'<span></span>'.repeat(n)+'</div>';
 const viz=(n,title,graph='',note='')=>'<div class="viz"><strong>'+n+'</strong><p>'+title+'</p>'+graph+(note?'<small>'+note+'</small>':'')+'</div>';
-const role=(date,title,body)=>'<div class="role"><b>'+date+'</b><h4>'+title+'</h4><p>'+body+'</p></div>';
+const points=items=>'<ul class="cv-points">'+items.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
+const role=(date,title,items)=>'<div class="role"><b>'+date+'</b><h4>'+title+'</h4>'+points(items.slice(0,3))+
+  (items.length>3?'<details><summary>'+t('More responsibilities','其他職責')+'</summary>'+points(items.slice(3))+'</details>':'')+'</div>';
 const pair=(...items)=>'<div class="pair">'+items.join('')+'</div>';
 const project=!!$('untob'), aliases=['untob','languages','strategy'];
 function redirect(){if(!project&&aliases.includes(location.hash.slice(1)))location.replace('projects.html'+location.search+location.hash)}
@@ -21,24 +23,48 @@ document.querySelector('.work').href=$('portfolio').href='./'+q+'#work';
 if(project){brief(zh?0:2);$('deck').href='https://alisongao03-eng.github.io/Presentation-portfolio/aideck'+(zh?'-zh':'')+'.html';return}
 const orgs=[
 ['ef','2010 – 2018','EF Education First',t('China · Commercial leadership','中國 · 團隊管理'),
-role('02/2010 – 06/2018',t('Course Consultant Supervisor & Regional Trainer','課程顧問主管及區域培訓師'),t('I led a team of five consultants and trained new hires across the region. My work combined direct consultation with coaching colleagues on how to understand a learner’s goals and recommend a course.','我帶領五人顧問團隊，並負責區內新入職顧問的培訓。除了親自接待學員，我也指導同事了解學習目標，提出合適的課程建議。')),
+role('02/2010 – 06/2018',t('Course Consultant Supervisor & Regional Trainer','課程顧問主管及區域培訓師'),[
+  t('Led five consultants and trained new hires across the region. Consistently achieved 130–150% of performance targets.','帶領五名課程顧問，為區內新入職同事提供培訓，持續達到績效目標的 130–150%。')
+]),
 viz('130–150%',t('of my performance targets achieved','個人績效目標達成率'),'<div class="range"><b><span>'+t('100% target','100% 目標')+'</span></b></div><div class="axis"><span>0%</span><span>130–150%</span></div>',t('Dark blue marks my reported range, equivalent to 30–50% above target.','深藍色表示達成率區間，相當於超出目標 30% 至 50%。'))+
 viz('5',t('consultants on my team','名直屬團隊顧問'),'<div class="team" aria-hidden="true">'+'<svg viewBox="0 0 40 45"><circle cx="20" cy="10" r="9"/><path d="M3 43V36Q3 22 20 22Q37 22 37 36V43Z"/></svg>'.repeat(5)+'</div>',t('The centre grew to around 1,500 students during this period. That figure describes the whole centre.','同期中心的學員總數增至約 1,500 人，此數字為整個中心的規模。'))],
 ['air','2018 – 2020','Alison’s Homestay',t('Entrepreneurship · Independent venture','創業 · 獨立經營'),
-role('2018 – 2020',t('Founder & Host','創辦人及民宿主人'),t('I independently ran a homestay business on Airbnb, handling property design, photography, pricing, promotion and daily operations. I welcomed guests from more than 10 countries and regions and earned recognition as an outstanding host.','我獨立經營民宿，從房源設計、攝影、定價、推廣到日常管理，全程由我負責。我透過 Airbnb 接待來自超過 10 個國家或地區的旅客，並獲優秀房東認可。')),
+role('2018 – 2020',t('Founder & Host','創辦人及民宿主人'),[
+  t('Built and ran a five-property operation generating approximately RMB 100,000 in monthly gross revenue at about 80% occupancy. Managed pricing, bookings, guest communication and day-to-day service delivery. Earned Airbnb Superhost status.','獨立經營五套 Airbnb 民宿，每月營業額約人民幣 10 萬元，入住率約 80%。負責定價、預訂、賓客溝通及日常服務，獲評為 Airbnb 星級旅居主人。')
+]),
 '<div class="venture"><small>'+t('INDEPENDENT HOST ON','民宿營運平台')+'</small><img src="img/air.png" alt=""><h3>Airbnb</h3><p>'+t('My own venture, from listing to check-in.','從刊登房源到接待入住，親自經營。')+'</p></div>'],
 ['bsg','2019 – 2021','Nord Anglia Education',t('Admissions & marketing','諾德安達教育集團 · 招生及市場推廣'),
 '<p class="school">The British School of Guangzhou (BSG)</p>'+
-role('09/2019 – 01/2021',t('Admissions and Marketing Event Manager','招生及市場活動經理'),t('I guided families from their first enquiry through enrolment and onboarding. I wrote admissions materials and coordinated events across teams so parents could understand the school and the next steps.','我負責從初次查詢到入學的家長溝通，撰寫招生資料，協調各部門舉辦招生活動，讓來自不同文化背景的家庭了解學校及入學流程。')),
+role('09/2019 – 01/2021',t('Admissions and Marketing Event Manager','招生及市場活動經理'),[
+  t('Guided families from over 50 countries through admissions and onboarding. Produced admissions materials and coordinated school events across teams.','協助來自逾 50 個國家的家庭辦理入學及適應校園生活，製作招生資料，並與各團隊合辦學校活動。')
+]),
 viz('50+',t('countries represented in the parent community I served','個國家，構成我服務的家長社群'),dots(50,'countries'),t('Each dot represents one of the first 50 countries. This is the reach of the school community, not an enrolment count.','每點代表一個國家，圖示首 50 個。此數字表示家庭背景的多元程度，並非招生人數。'))],
 ['gz','2021 – 2023',t('The Hong Kong University of Science and Technology (Guangzhou)','香港科技大學（廣州）'),t('Founding team · Graduate education','創校團隊 · 研究生教育'),
-role('02/2021 – 11/2023',t('Assistant Manager, Graduate School','研究生院助理經理'),t('I joined the founding Graduate School Office before the university received formal approval. I drafted academic regulations, student handbooks and funding guidelines, and coordinated the school’s Postgraduate Committee.','我在大學正式獲批前加入研究生院創始團隊，參與起草學術規章、學生手冊及獎助學金制度，並協調研究生委員會事務。')),
+role('02/2021 – 11/2023',t('Assistant Manager, Graduate School','研究生院助理經理'),[
+  t('Joined the founding Graduate School Office before the university received formal approval. Drafted academic regulations, student handbooks and funding guidelines for the new school.','在大學正式獲批前加入研究生院創始團隊，為新校起草學術規章、學生手冊及資助指引。'),
+  t('Coordinated the Postgraduate Committee at school level and oversaw funding records for approximately 2,000 research postgraduate students.','統籌研究生委員會工作，管理約 2,000 名研究式研究生的資助紀錄。')
+]),
 viz('≈2,000',t('research postgraduate students covered by the funding records I oversaw','名研究生的獎助學金資料由我統籌管理'),dots(100),t('One dot represents about 20 students. The total describes records under my care, not direct reports.','每點約代表 20 名學生。數字指所管理資料的覆蓋範圍，並非直屬人數。'))],
 ['cu','2023 – '+t('Present','至今'),t('The Chinese University of Hong Kong','香港中文大學'),t('Executive Officer II · Three offices','二級行政主任 · 三個辦公室'),
 '<div class="mentor">'+t('I report directly to ','我目前直接向香港中文大學副校長（教育）')+'<a target="_blank" rel="noopener" href="https://www.cuhk.edu.hk/en/about/leadership/university-officers-and-senior-staff/irwin-king/">'+t('Professor Irwin King','Irwin King 教授')+'</a>'+t(', Pro-Vice-Chancellor / Vice-President (Education). His ','匯報。他的')+'<a target="_blank" rel="noopener" href="https://www.cse.cuhk.edu.hk/people/faculty/irwin-king/">'+t('AI research','人工智能研究')+'</a>'+t(' spans trustworthy AI, machine learning, social computing, natural language processing, graph neural networks and recommender systems.','涵蓋可信賴人工智能、機器學習、社交計算、自然語言處理、圖神經網絡及推薦系統。')+'</div>'+
-role('07/2025 – '+t('Present','至今'),t('Office of the Pro-Vice-Chancellor (Education)','副校長（教育）辦公室'),t('As the sole administrative officer, I manage the Vice-President’s priorities, briefing materials and external engagements. I was the principal drafter of the university’s AI strategic plan, bringing peer research and faculty consultation into a briefing for the Vice-Chancellor and Provost.','作為辦公室唯一的行政人員，我統籌副校長的日程、簡報及對外交流。我是大學 AI 策略計劃的主要起草人，將院校對標研究與學院諮詢意見整理成供校長與常務副校長決策的簡報。'))+
-role('07/2024 – 07/2025',t('Provost’s Office','常務副校長辦公室'),t('I checked faculty proposals against university policy, coordinated senior management meetings and followed up on decisions with the offices responsible.','我按大學政策審閱學院建議，協調高層管理會議，並與負責部門跟進決定。'))+
-role('11/2023 – 07/2024',t('MBA Programmes Office, CUHK Business School','中大商學院工商管理碩士課程辦公室'),t('I coordinated student exchange, registration and alumni events, later adding mainland China recruitment and admissions.','我統籌學生交流、註冊及校友活動，其後兼負內地招生及錄取工作。'))+
+role('07/2025 – '+t('Present','至今'),t('Office of the Pro-Vice-Chancellor (Education)','副校長（教育）辦公室'),[
+  t('Run the Vice-President’s office as its sole administrative officer. Assess incoming requests, protect time for strategic work and coordinate responses across academic and administrative teams.','作為副校長辦公室唯一的行政人員，負責評估各項邀請和工作要求，為策略工作預留時間，協調學術及行政團隊的回覆。'),
+  t('Served as principal drafter of the university’s 2026–2030 AI strategic plan. Benchmarked 23 universities, consolidated faculty feedback and prepared a decision briefing for the Vice-Chancellor and Provost.','主筆撰寫大學 2026–2030 年人工智能策略計劃，對標 23 所大學，整合學院意見，為校長及常務副校長準備決策簡報。'),
+  t('Prepared end-to-end support for nearly 25 executive trips in one year, coordinating invitations, schedules, background research and speaking materials. Host visiting delegations and brief the Vice-President ahead of meetings.','一年內全程支援近 25 次高層出訪，統籌邀請、行程、背景研究及演講材料，並接待訪問團，在會前向副校長簡報。'),
+  t('Use Claude and Perplexity to organise research and compare policy language. Check findings against original sources and flag unresolved questions before drafting recommendations for senior leaders.','運用 Claude 和 Perplexity 整理研究資料及比較政策措辭，逐一核對原始來源，標明尚待釐清的問題，再向管理層提出建議。'),
+  t('Led a policy rewrite involving five administrative offices. Reconciled conflicting comments across successive drafts and tracked which issues still needed a decision.','主導涉及五個行政部門的政策重寫工作，逐稿協調不同意見，追蹤待決事項。'),
+  t('Research and develop keynote speeches, slides, interview scripts and Q&A briefs for the Vice-President, adapting the same research for university leaders, conference audiences and the media.','為副校長研究及撰寫主題演講、簡報、訪問稿和問答資料，按大學管理層、會議聽眾及傳媒的需要調整內容。'),
+  t('Developed the Vice-President’s LinkedIn presence through event posts and AI-assisted videos. Adapted long-form presentations into short pieces for public audiences.','透過活動帖文及人工智能輔助製作的影片，經營副校長的 LinkedIn 專頁，將長篇演講改編成面向公眾的短篇內容。'),
+  t('Drafted the brief for a university AI education framework spanning pre-university to lifelong learning, and proposed terms of reference for an AI education committee.','起草涵蓋大學先修至終身學習的人工智能教育框架簡報，並擬定人工智能教育委員會的職權範圍建議。'),
+  t('Coordinated AI planning meetings, documenting decisions and bringing input from different faculties into a common consultation draft.','統籌人工智能規劃會議，記錄決議，將各學院意見整合為諮詢稿。')
+])+
+role('07/2024 – 07/2025',t('Provost’s Office','常務副校長辦公室'),[
+  t('Reviewed faculty proposals for policy compliance, coordinated senior management meetings and followed up with academic and central offices on outstanding actions.','審閱學院建議是否符合大學政策，統籌管理層會議，並與學術及中央行政部門跟進待辦事項。'),
+  t('Managed the Provost’s schedule, travel and meeting briefs, coordinating materials across departments.','管理常務副校長的日程及出訪安排，準備會議簡報，協調各部門提交材料。')
+])+
+role('11/2023 – 07/2024',t('MBA Programmes Office, CUHK Business School','中大商學院工商管理碩士課程辦公室'),[
+  t('Coordinated student exchange, registration and alumni events. Added mainland China recruitment and admissions to the portfolio in April 2024.','統籌學生交流、註冊及校友活動，自 2024 年 4 月起兼負中國內地招生及錄取工作。')
+])+
 '<div class="links"><a href="projects.html'+q+'#untob">'+t('University name and logo policy','校名、標識及職銜政策')+' ↗</a><a href="projects.html'+q+'#strategy">'+t('AI strategy','AI 策略')+' ↗</a><a href="projects.html'+q+'#languages">'+t('Trilingual briefing','三語簡報')+' ↗</a></div>',
 viz('23',t('universities benchmarked for the AI strategy','所大學納入 AI 策略對標研究'),dots(23,'schools')+'<div class="flow">'+t('Research → Faculty input → Decision brief','對標研究 → 學院諮詢 → 決策簡報')+'</div>',t('Each square represents one university. I compared approaches, then integrated faculty feedback into the draft.','每格代表一所大學。我比較不同做法，再將學院意見整合至草稿。'))+
 pair(viz('5',t('offices consulted','個行政部門'),'',t('I reconciled their comments in one policy rewrite.','整合各部門意見，重寫同一份政策。')),viz(t('Nearly 25','近 25 次'),t('executive trips in one year','一年內支援的高層出訪'),'',t('I coordinated logistics, briefing packs and speaking materials.','我統籌行程、背景簡報及演講材料。')))]

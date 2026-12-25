@@ -5,6 +5,11 @@ section#untob{border:0;background:#172859;color:white;padding:clamp(1.5em,4vw,4e
 #untob small,.status{color:#d0dcff}
 #untob p{line-height:1.65;font-weight:400}
 .summary{max-width:56em;font-size:1.1rem}
+.story .cv-points{max-width:64ch;font-size:1rem;font-weight:400;color:#48494e;line-height:1.65;padding-left:1.15em;margin:.45em 0 0}
+.cv-points li+li{margin-top:.55em}
+.cv-points li::marker{color:var(--blue)}
+.story .role details{margin-top:.65em}
+.story .role summary{padding-top:0;border:0;color:var(--blue);cursor:pointer}
 .path{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2em;margin:2.2em 0}
 .path>div{border-top:1px solid #97a8d5;padding-top:.7em}
 .path strong{font:400 var(--l) var(--serif);color:#a9c6ff}
